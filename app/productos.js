@@ -20,24 +20,25 @@ export const PRODUCTOS = [
     categoria: 'Frutas',
     description: 'Jugosos y aromáticos, cultivados en tierras chiapanecas.',
     emoji: '🍋',
-    price_kg: 25,
-    price_pieza: 2,
-    bulto_nombre: 'Reja',     // ← así se llama para este producto
-    bulto_kg: 20,             // ← una reja de limones pesa ~20 kg
-    price_bulto: 450,         // ← precio por reja (calculado por ustedes)
+    price_kg: 15,             // precio neto definido por el dueño (costo $14/kg)
+    price_pieza: null,
+    bulto_nombre: 'Reja',
+    bulto_kg: 20,
+    price_bulto: null,        // sin precio real todavía
     activo: true,
   },
   {
     id: 2,
     name: 'Piñas Dulces',
     categoria: 'Frutas',
-    description: 'Maduras y dulces del Soconusco. Sabor tropical puro.',
+    description: 'Maduras y dulces del Soconusco. Cada pieza pesa aprox. 1.5 kg.',
     emoji: '🍍',
-    price_kg: 35,
-    price_pieza: 42,
+    price_kg: null,           // se vende SOLO por pieza
+    price_pieza: 47,          // costo $35/pieza + 25% de margen sobre la venta
+    solo_pieza: true,         // ← solo se ofrece por pieza
     bulto_nombre: 'Bulto',
     bulto_kg: 18,
-    price_bulto: 580,
+    price_bulto: null,
     activo: true,
   },
   {
@@ -51,7 +52,7 @@ export const PRODUCTOS = [
     bulto_nombre: 'Bulto',
     bulto_kg: 25,
     price_bulto: 450,
-    activo: true,
+    activo: false,            // precio de ejemplo, activar cuando haya precio real
   },
   {
     id: 4,
@@ -59,15 +60,13 @@ export const PRODUCTOS = [
     categoria: 'Frutas',
     description: 'Cremosos y nutritivos. Perfectos para guacamole.',
     emoji: '🥑',
-    price_kg: 45,
-    price_pieza: 10,
+    price_kg: 56,             // costo $42/kg + 25% de margen sobre la venta
+    price_pieza: null,
     bulto_nombre: 'Reja',
     bulto_kg: 10,
-    price_bulto: 400,
+    price_bulto: null,        // sin precio real todavía
     activo: true,
   },
-
-  // ── CHILES ──────────────────────────────────────────────────────────
   {
     id: 5,
     name: 'Chiles Serranos',
@@ -79,10 +78,8 @@ export const PRODUCTOS = [
     bulto_nombre: 'Bulto',
     bulto_kg: 10,
     price_bulto: 130,
-    activo: true,
+    activo: false,            // precio de ejemplo
   },
-
-  // ── VERDURAS ─────────────────────────────────────────────────────────
   {
     id: 6,
     name: 'Tomates Rojos',
@@ -94,26 +91,36 @@ export const PRODUCTOS = [
     bulto_nombre: 'Reja',
     bulto_kg: 20,
     price_bulto: 320,
-    activo: true,
+    activo: false,            // precio de ejemplo
   },
 
   // ── AGREGA MÁS PRODUCTOS AQUÍ ────────────────────────────────────────
+  // precio de venta = costo ÷ 0.75  (margen de 25% sobre la venta)
   // { id: 7, name: 'Nombre', categoria: 'Verduras', description: '...', emoji: '🥕',
-  //   price_kg: 20, price_pieza: 3,
-  //   bulto_nombre: 'Bulto', bulto_kg: 15, price_bulto: 270,
+  //   price_kg: 20, price_pieza: null,
+  //   bulto_nombre: 'Bulto', bulto_kg: 15, price_bulto: null,
   //   activo: true },
+  // Para vender SOLO por pieza: price_kg: null, price_pieza: 47, solo_pieza: true
 
 ];
+
+// ─────────────────────────────────────────────────────────────────────
+// ENVÍO
+// ─────────────────────────────────────────────────────────────────────
+export const ENVIO = {
+  costo: 70,          // costo de envío en pedidos menores a gratisDesde
+  gratisDesde: 800,   // envío gratis a partir de este monto
+};
 
 // ─────────────────────────────────────────────────────────────────────
 // DESCUENTOS POR PERFIL
 // ─────────────────────────────────────────────────────────────────────
 export const DESCUENTOS = {
   hogar:       1.00,
-  restaurante: 0.85,
-  bar:         0.85,
-  verduleria:  0.80,
-  negocio:     0.82,
+  restaurante: 1.00,   // sin descuento para negocios por ahora
+  bar:         1.00,
+  verduleria:  1.00,
+  negocio:     1.00,
 };
 
 // ─────────────────────────────────────────────────────────────────────
