@@ -17,7 +17,7 @@ export default function Terminos() {
 
       <h2 style={{ fontSize: '18px', color: '#085041', marginTop: '36px', marginBottom: '12px' }}>1. Información general</h2>
       <p>
-        Tierra y Campo es un negocio de venta en línea de productos frescos del campo, operado por una persona física con domicilio en Tuxtla Gutiérrez, Chiapas, México. Para contactarnos puedes hacerlo a través de WhatsApp al número 961 117 6006.
+        Tierra y Campo es un negocio de venta en línea de productos frescos del campo, operado por una persona física con domicilio en Tuxtla Gutiérrez, Chiapas, México. Para contactarnos puedes hacerlo a través de WhatsApp al número 961 610 1049.
       </p>
 
       <h2 style={{ fontSize: '18px', color: '#085041', marginTop: '36px', marginBottom: '12px' }}>2. Productos y precios</h2>
@@ -76,7 +76,7 @@ export default function Terminos() {
       </p>
 
       <div style={{ marginTop: '48px', padding: '20px', background: '#E1F5EE', borderRadius: '12px', fontSize: '13px', color: '#085041' }}>
-        ¿Tienes dudas? Contáctanos por WhatsApp al <strong>961 117 6006</strong> o escríbenos a través de nuestra plataforma.
+        ¿Tienes dudas? Contáctanos por WhatsApp al <strong>961 610 1049</strong> o escríbenos a través de nuestra plataforma.
       </div>
 
     </div>

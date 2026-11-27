@@ -5,10 +5,10 @@ import { useState, useEffect } from 'react';
 const WHATSAPP_NUMBER = '529616101049';
 const STORAGE_KEY = 'tyc_cliente';
 const DATOS_TRANSFERENCIA = {
-  banco: 'BANAMEX',
-  titular: 'Tierra y Campo',
-  cuenta: '4879375',
-  clabe: '002100702248793757',
+  banco: 'BBVA',
+  titular: 'Joaquín Alfredo Angeles Gallegos',
+  cuenta: '0487822294',
+  clabe: '012100004878222946',
 };
 
 const getFechaManana = () => {

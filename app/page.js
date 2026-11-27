@@ -5,7 +5,7 @@ import { useCart } from './CartContext';
 import ContactForm from './ContactForm';
 import { PRODUCTOS, DESCUENTOS } from './productos';
 
-const WHATSAPP_NUMBER = '529611176006';
+const WHATSAPP_NUMBER = '529616101049';
 
 const SLIDES = [
   {
@@ -209,7 +209,7 @@ const FAQS = [
   { pregunta: '¿Cuándo es el envío gratis?', respuesta: 'El envío es gratis en compras de $700 o más. Los jueves es gratis a partir de $500.' },
   { pregunta: '¿Cómo puedo pagar?', respuesta: 'Aceptamos efectivo al momento de la entrega y transferencia bancaria. Te enviamos los datos al confirmar tu pedido.' },
   { pregunta: '¿A qué zonas entregan?', respuesta: 'Por el momento entregamos en Tuxtla Gutiérrez, Chiapas y zonas cercanas. Contáctanos por WhatsApp si tienes dudas sobre tu colonia.' },
-  { pregunta: '¿Puedo cancelar mi pedido?', respuesta: 'Sí, puedes cancelar hasta 2 horas antes de tu entrega notificándonos por WhatsApp al 961 117 6006.' },
+  { pregunta: '¿Puedo cancelar mi pedido?', respuesta: 'Sí, puedes cancelar hasta 2 horas antes de tu entrega notificándonos por WhatsApp al 961 610 1049.' },
   { pregunta: '¿Los precios son exactos?', respuesta: 'Los precios mostrados son aproximados. El cobro final se ajusta al peso real del producto al momento de la entrega. Te confirmamos el precio exacto antes de surtir tu pedido.' },
 ];
 
@@ -232,7 +232,7 @@ function FaqSection() {
           ))}
         </div>
         <div className="tyc-faq-contacto">
-          ¿Tienes otra pregunta? Escríbenos por WhatsApp al <strong>961 117 6006</strong> 💬
+          ¿Tienes otra pregunta? Escríbenos por WhatsApp al <strong>961 610 1049</strong> 💬
         </div>
       </div>
     </div>
@@ -765,7 +765,7 @@ export default function Home() {
                 <a href="/nosotros" className="tyc-footer-link">Quiénes somos</a>
                 <a href="/terminos" className="tyc-footer-link">Términos y Condiciones</a>
                 <a href="/privacidad" className="tyc-footer-link">Aviso de Privacidad</a>
-                <span className="tyc-footer-link" style={{cursor:'default'}}>📞 961 117 6006</span>
+                <span className="tyc-footer-link" style={{cursor:'default'}}>📞 961 610 1049</span>
                 <span className="tyc-footer-link" style={{cursor:'default'}}>📍 Tuxtla Gutiérrez, Chiapas</span>
               </div>
             </div>

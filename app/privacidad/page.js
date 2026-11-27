@@ -17,7 +17,7 @@ export default function Privacidad() {
 
       <h2 style={{ fontSize: '18px', color: '#085041', marginTop: '36px', marginBottom: '12px' }}>1. Responsable del tratamiento</h2>
       <p>
-        El responsable del tratamiento de tus datos personales es <strong>Tierra y Campo</strong>, negocio de persona física con domicilio en Tuxtla Gutiérrez, Chiapas, México. Puedes contactarnos a través de WhatsApp al número <strong>961 117 6006</strong>.
+        El responsable del tratamiento de tus datos personales es <strong>Tierra y Campo</strong>, negocio de persona física con domicilio en Tuxtla Gutiérrez, Chiapas, México. Puedes contactarnos a través de WhatsApp al número <strong>961 610 1049</strong>.
       </p>
 
       <h2 style={{ fontSize: '18px', color: '#085041', marginTop: '36px', marginBottom: '12px' }}>2. Datos personales que recopilamos</h2>
@@ -66,7 +66,7 @@ export default function Privacidad() {
         <li><strong>Oposición:</strong> oponerte al uso de tus datos para fines específicos</li>
       </ul>
       <p>
-        Para ejercer tus derechos ARCO, contáctanos por WhatsApp al <strong>961 117 6006</strong> indicando tu nombre y la solicitud que deseas realizar. Responderemos en un plazo máximo de 20 días hábiles.
+        Para ejercer tus derechos ARCO, contáctanos por WhatsApp al <strong>961 610 1049</strong> indicando tu nombre y la solicitud que deseas realizar. Responderemos en un plazo máximo de 20 días hábiles.
       </p>
 
       <h2 style={{ fontSize: '18px', color: '#085041', marginTop: '36px', marginBottom: '12px' }}>7. Consentimiento</h2>
@@ -80,7 +80,7 @@ export default function Privacidad() {
       </p>
 
       <div style={{ marginTop: '48px', padding: '20px', background: '#E1F5EE', borderRadius: '12px', fontSize: '13px', color: '#085041' }}>
-        Para ejercer tus derechos o resolver dudas sobre este aviso, contáctanos por WhatsApp al <strong>961 117 6006</strong>.
+        Para ejercer tus derechos o resolver dudas sobre este aviso, contáctanos por WhatsApp al <strong>961 610 1049</strong>.
       </div>
 
     </div>
