@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useCart } from './CartContext';
 import ContactForm from './ContactForm';
-import { PRODUCTOS, DESCUENTOS } from './productos';
+import { PRODUCTOS, DESCUENTOS, ENVIO, MIN_KG_NEGOCIO, precioBultoProducto, CATEGORIAS } from './productos';
 
 const WHATSAPP_NUMBER = '529616101049';
 
@@ -27,7 +27,7 @@ const SLIDES = [
 
 // ─── POPUP HOGAR ───────────────────────────────────────────────────────
 function PopupHogar({ product, descuento, onAdd, onClose }) {
-  const [opcion, setOpcion] = useState('kg');
+  const [opcion, setOpcion] = useState(product.solo_pieza ? 'pieza' : 'kg');
   const [kilos, setKilos]   = useState(0.5);
   const [piezas, setPiezas] = useState(1);
 
@@ -62,12 +62,14 @@ function PopupHogar({ product, descuento, onAdd, onClose }) {
         <div className="popup-name">{product.name}</div>
         <div className="popup-desc">{product.description}</div>
         <div className="popup-section-label">Elige una opción</div>
-        <div className={`popup-opciones ${!precioPieza ? 'solo-kg' : ''}`}>
+        <div className={`popup-opciones ${(!precioPieza || product.solo_pieza) ? 'solo-kg' : ''}`}>
+          {!product.solo_pieza && (
           <button className={`popup-opcion-btn ${opcion === 'kg' ? 'active' : ''}`} onClick={() => setOpcion('kg')}>
             <span className="popup-opcion-icon">⚖️</span>
             <span className="popup-opcion-label">Kilo</span>
             <span className="popup-opcion-precio">${precioKg} / kg</span>
           </button>
+          )}
           {precioPieza && (
             <button className={`popup-opcion-btn ${opcion === 'pieza' ? 'active' : ''}`} onClick={() => setOpcion('pieza')}>
               <span className="popup-opcion-icon">🔢</span>
@@ -115,17 +117,18 @@ function PopupHogar({ product, descuento, onAdd, onClose }) {
 // ─── POPUP NEGOCIOS ────────────────────────────────────────────────────
 function PopupNegocios({ product, descuento, onAdd, onClose }) {
   const [opcion, setOpcion] = useState('kg');
-  const [kilos, setKilos]   = useState(2);
+  const [kilos, setKilos]   = useState(MIN_KG_NEGOCIO);
   const [bultos, setBultos] = useState(1);
 
   const precioKg    = Math.round(product.price_kg * descuento);
-  const precioBulto = product.price_bulto ? Math.round(product.price_bulto * descuento) : null;
+  const precioBultoBase = precioBultoProducto(product);
+  const precioBulto = precioBultoBase ? Math.round(precioBultoBase * descuento) : null;
   const kgBulto     = product.bulto_kg || 0;
   const getTotal    = () => opcion === 'kg' ? Math.round(precioKg * kilos) : precioBulto * bultos;
 
   const cambiarKilos = (delta) => setKilos(prev => {
     const nuevo = Math.round((prev + delta) * 10) / 10;
-    return nuevo < 2 ? 2 : nuevo;
+    return nuevo < MIN_KG_NEGOCIO ? MIN_KG_NEGOCIO : nuevo;
   });
 
   const handleAdd = () => {
@@ -149,14 +152,13 @@ function PopupNegocios({ product, descuento, onAdd, onClose }) {
         <div className="popup-cat">{product.categoria}</div>
         <div className="popup-name">{product.name}</div>
         <div className="popup-desc">{product.description}</div>
-        <div className="popup-negocio-badge">🎉 Precio mayoreo — {Math.round((1 - descuento) * 100)}% de descuento</div>
         <div className="popup-section-label">Elige una opción</div>
         <div className={`popup-opciones ${!precioBulto ? 'solo-kg' : ''}`}>
           <button className={`popup-opcion-btn ${opcion === 'kg' ? 'active' : ''}`} onClick={() => setOpcion('kg')}>
             <span className="popup-opcion-icon">⚖️</span>
             <span className="popup-opcion-label">Kilo</span>
             <span className="popup-opcion-precio">${precioKg} / kg</span>
-            <span className="popup-opcion-min">Mínimo 2 kg</span>
+            <span className="popup-opcion-min">Mínimo {MIN_KG_NEGOCIO} kg</span>
           </button>
           {precioBulto && (
             <button className={`popup-opcion-btn ${opcion === 'bulto' ? 'active' : ''}`} onClick={() => setOpcion('bulto')}>
@@ -169,14 +171,14 @@ function PopupNegocios({ product, descuento, onAdd, onClose }) {
         </div>
         {opcion === 'kg' && (
           <div className="popup-kg-section">
-            <div className="popup-section-label">¿Cuántos kilos? (mínimo 2 kg)</div>
+            <div className="popup-section-label">¿Cuántos kilos? (mínimo {MIN_KG_NEGOCIO} kg)</div>
             <div className="popup-cantidad-row">
-              <button className="popup-qty-btn" onClick={() => cambiarKilos(-0.5)}>−</button>
-              <input className="popup-kg-input" type="number" min="2" step="0.5" value={kilos}
-                onChange={(e) => { const v = parseFloat(e.target.value); if (!isNaN(v) && v >= 2) setKilos(v); }}
-                onBlur={() => { if (!kilos || kilos < 2) setKilos(2); }} />
+              <button className="popup-qty-btn" onClick={() => cambiarKilos(-1)}>−</button>
+              <input className="popup-kg-input" type="number" min={MIN_KG_NEGOCIO} step="1" value={kilos}
+                onChange={(e) => { const v = parseFloat(e.target.value); if (!isNaN(v) && v >= MIN_KG_NEGOCIO) setKilos(v); }}
+                onBlur={() => { if (!kilos || kilos < MIN_KG_NEGOCIO) setKilos(MIN_KG_NEGOCIO); }} />
               <span className="popup-kg-unit">kg</span>
-              <button className="popup-qty-btn" onClick={() => cambiarKilos(0.5)}>+</button>
+              <button className="popup-qty-btn" onClick={() => cambiarKilos(1)}>+</button>
             </div>
           </div>
         )}
@@ -203,10 +205,11 @@ function PopupNegocios({ product, descuento, onAdd, onClose }) {
 }
 
 const FAQS = [
-  { pregunta: '¿Cuál es el horario de entregas?', respuesta: 'Realizamos entregas de lunes a sábado de 10:30am a 5pm en Tuxtla Gutiérrez, Chiapas.' },
-  { pregunta: '¿Cuándo recibiré mi pedido?', respuesta: 'Todos los pedidos realizados antes de las 9pm se entregan al día siguiente hábil.' },
-  { pregunta: '¿Hay mínimo de compra?', respuesta: 'No, no hay mínimo de compra. Puedes pedir desde un solo producto.' },
-  { pregunta: '¿Cuándo es el envío gratis?', respuesta: 'El envío es gratis en compras de $700 o más. Los jueves es gratis a partir de $500.' },
+  { pregunta: '¿Cuál es el horario de entregas?', respuesta: 'Realizamos entregas todos los días, de lunes a domingo, de 10am a 5pm en Tuxtla Gutiérrez, Chiapas.' },
+  { pregunta: '¿A qué colonias entregan?', respuesta: 'Entregamos en las colonias que aparecen en el formulario de pedido. Si la tuya no está, elige "Otra colonia", envía tu pedido y te confirmamos por WhatsApp si podemos llegar.' },
+  { pregunta: '¿Cuándo recibiré mi pedido?', respuesta: 'Todos los pedidos realizados hasta las 10pm se entregan al día siguiente.' },
+  { pregunta: '¿Cuánto cuesta el envío?', respuesta: 'El envío cuesta $70 en pedidos menores a $800. En pedidos de $800 o más, el envío es gratis.' },
+  { pregunta: '¿Los precios y pesos son exactos?', respuesta: 'Son aproximados. Los productos frescos pueden variar un poco de peso, y el total final se confirma por WhatsApp.' },
   { pregunta: '¿Cómo puedo pagar?', respuesta: 'Aceptamos efectivo al momento de la entrega y transferencia bancaria. Te enviamos los datos al confirmar tu pedido.' },
   { pregunta: '¿A qué zonas entregan?', respuesta: 'Por el momento entregamos en Tuxtla Gutiérrez, Chiapas y zonas cercanas. Contáctanos por WhatsApp si tienes dudas sobre tu colonia.' },
   { pregunta: '¿Puedo cancelar mi pedido?', respuesta: 'Sí, puedes cancelar hasta 2 horas antes de tu entrega notificándonos por WhatsApp al 961 610 1049.' },
@@ -251,7 +254,7 @@ export default function Home() {
   const [catIndex, setCatIndex]             = useState(0);
   const [mounted, setMounted]               = useState(false);
 
-  const CATS_SCROLL = ['🍊 Frutas', '🥦 Verduras', '🌶️ Chiles y Semillas', '🌾 Granos', '✨ Ofertas del día'];
+  const CATS_SCROLL = CATEGORIAS.map(c => `${c.icono} ${c.nombre}`);
 
   useEffect(() => {
     setMounted(true);
@@ -518,13 +521,11 @@ export default function Home() {
         {/* BARRA SUPERIOR FIJA */}
         <div className="tyc-topbar">
           <div className="tyc-topbar-content">
-            <span>🛒 Sin mínimo de compra</span>
+            <span>🚚 Envío $70 · GRATIS desde $800</span>
             <span className="tyc-topbar-sep">/</span>
-            <span>🚚 Envío GRATIS en compras de $700</span>
+            <span>⏰ Pedidos hasta las 10pm</span>
             <span className="tyc-topbar-sep">/</span>
-            <span>🗓️ Jueves de Ofertas</span>
-            <span className="tyc-topbar-sep">/</span>
-            <span>⏰ Entregas de 10:30am a 5pm</span>
+            <span>🏍️ Entregas de 10am a 5pm</span>
           </div>
         </div>
 
@@ -618,23 +619,23 @@ export default function Home() {
           <div className="tyc-beneficios-inner">
             <div className="tyc-ben-card">
               <div className="tyc-ben-icon">🏍️</div>
-              <div className="tyc-ben-title">Entregas Lunes a Sábado</div>
-              <div className="tyc-ben-desc">Horario de entrega de 10:30am a 5pm en Tuxtla Gutiérrez</div>
+              <div className="tyc-ben-title">Entregas de Lunes a Domingo</div>
+              <div className="tyc-ben-desc">Horario de entrega de 10am a 5pm en Tuxtla Gutiérrez</div>
             </div>
             <div className="tyc-ben-card">
               <div className="tyc-ben-icon">📦</div>
-              <div className="tyc-ben-title">Envío Gratis desde $700</div>
-              <div className="tyc-ben-desc">Sin mínimo de compra. Envío gratis en pedidos de $700 o más</div>
+              <div className="tyc-ben-title">Envío gratis desde $800</div>
+              <div className="tyc-ben-desc">Envío de $70 en pedidos menores. Gratis en pedidos de $800 o más</div>
             </div>
             <div className="tyc-ben-card">
-              <div className="tyc-ben-icon">🗓️</div>
-              <div className="tyc-ben-title">Jueves de Ofertas</div>
-              <div className="tyc-ben-desc">Todos los jueves descuentos especiales en productos seleccionados</div>
+              <div className="tyc-ben-icon">🌿</div>
+              <div className="tyc-ben-title">Producto fresco</div>
+              <div className="tyc-ben-desc">Directo del campo, sin intermediarios y a precio justo</div>
             </div>
             <div className="tyc-ben-card">
               <div className="tyc-ben-icon">🚚</div>
-              <div className="tyc-ben-title">Precio Especial Negocios</div>
-              <div className="tyc-ben-desc">Restaurantes, bares y verdulerías con precios de mayoreo</div>
+              <div className="tyc-ben-title">Compras para negocios</div>
+              <div className="tyc-ben-desc">Restaurantes, bares y verdulerías: compra por kilo o por bulto</div>
             </div>
           </div>
         </div>
@@ -647,13 +648,13 @@ export default function Home() {
           {esNegocio && (
             <div className="tyc-negocio-banner">
               <span>🎉</span>
-              <span>Estás viendo <strong>precios de mayoreo</strong> — {Math.round((1 - DESCUENTOS.restaurante) * 100)}% de descuento aplicado</span>
+              <span>Estás viendo la <strong>compra para negocios</strong> — mínimo {MIN_KG_NEGOCIO} kg por producto, o por bulto / reja</span>
             </div>
           )}
           <div className="tyc-filter-row">
-            {['Todos', 'Frutas', 'Verduras', 'Chiles y Semillas', 'Granos'].map(cat => (
-              <button key={cat} className={`tyc-filter-btn ${categoriaActiva === cat ? 'active' : ''}`} onClick={() => setCat(cat)}>
-                {cat}
+            {[{ nombre: 'Todos', icono: '' }, ...CATEGORIAS].map(c => (
+              <button key={c.nombre} className={`tyc-filter-btn ${categoriaActiva === c.nombre ? 'active' : ''}`} onClick={() => setCat(c.nombre)}>
+                {c.icono} {c.nombre}
               </button>
             ))}
           </div>
@@ -661,7 +662,8 @@ export default function Home() {
             {productosFiltrados.map(product => {
               const precioKg    = Math.round(product.price_kg * descuento);
               const precioPza   = product.price_pieza ? Math.round(product.price_pieza * descuento) : null;
-              const precioBulto = product.price_bulto ? Math.round(product.price_bulto * descuento) : null;
+              const precioBultoBase = precioBultoProducto(product);
+              const precioBulto = precioBultoBase ? Math.round(precioBultoBase * descuento) : null;
               return (
                 <div key={product.id} className="tyc-card" onClick={() => setProducto(product)}>
                   <div className="tyc-card-img">{product.emoji}</div>
@@ -670,9 +672,9 @@ export default function Home() {
                     <div className="tyc-card-name">{product.name}</div>
                     <div className="tyc-card-desc">{product.description}</div>
                     <div className="tyc-card-precios">
-                      <div className="tyc-card-precio-item"><strong>${precioKg}</strong> / kg</div>
-                      {!esNegocio && precioPza && <div className="tyc-card-precio-item"><strong>${precioPza}</strong> / pza</div>}
-                      {esNegocio && precioBulto && <div className="tyc-card-precio-item"><strong>${precioBulto}</strong> / bulto</div>}
+                      {!product.solo_pieza && <div className="tyc-card-precio-item"><strong>${precioKg}</strong> / kg</div>}
+                      {(!esNegocio || product.solo_pieza) && precioPza && <div className="tyc-card-precio-item"><strong>${precioPza}</strong> / pza</div>}
+                      {esNegocio && !product.solo_pieza && precioBulto && <div className="tyc-card-precio-item"><strong>${precioBulto}</strong> / bulto</div>}
                     </div>
                     <button className="tyc-card-ver">Ver opciones →</button>
                   </div>
@@ -681,7 +683,9 @@ export default function Home() {
             })}
             {productosFiltrados.length === 0 && (
               <div style={{gridColumn:'1/-1',textAlign:'center',padding:'40px',color:'#888',fontSize:'15px'}}>
-                No encontramos productos para "{busqueda}" 😕
+                {busqueda
+                  ? <>No encontramos productos para "{busqueda}" 😕</>
+                  : <>Pronto tendremos productos en <strong>{categoriaActiva}</strong> 🌱<br /><a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola, busco productos de la categoría ' + categoriaActiva)}`} target="_blank" rel="noopener noreferrer" style={{color:'#085041',fontWeight:600}}>¿Buscas algo en particular? Escríbenos por WhatsApp</a></>}
               </div>
             )}
           </div>
@@ -754,7 +758,7 @@ export default function Home() {
             <div>
               <div className="tyc-footer-col-title">Productos</div>
               <div className="tyc-footer-links">
-                {['Frutas','Verduras','Chiles y Semillas','Granos'].map(cat => (
+                {CATEGORIAS.map(c => c.nombre).map(cat => (
                   <button key={cat} className="tyc-footer-link" onClick={() => { setCat(cat); document.getElementById('productos').scrollIntoView({ behavior: 'smooth' }); }}>{cat}</button>
                 ))}
               </div>
@@ -780,10 +784,10 @@ export default function Home() {
         </footer>
 
         {/* POPUPS */}
-        {productoSeleccionado && !esNegocio && (
+        {productoSeleccionado && (!esNegocio || productoSeleccionado.solo_pieza) && (
           <PopupHogar product={productoSeleccionado} descuento={descuento} onAdd={handleAdd} onClose={() => setProducto(null)} />
         )}
-        {productoSeleccionado && esNegocio && (
+        {productoSeleccionado && esNegocio && !productoSeleccionado.solo_pieza && (
           <PopupNegocios product={productoSeleccionado} descuento={descuento} onAdd={handleAdd} onClose={() => setProducto(null)} />
         )}
 
@@ -813,9 +817,20 @@ export default function Home() {
                     </div>
                   ))}
                   <div className="tyc-cart-total">
+                    <div style={{display:'flex',justifyContent:'space-between',fontSize:'14px',color:'#555',marginBottom:'6px'}}>
+                      <span>Subtotal</span><span>${getTotalPrice().toFixed(2)}</span>
+                    </div>
+                    <div style={{display:'flex',justifyContent:'space-between',fontSize:'14px',color:'#555',marginBottom:'6px'}}>
+                      <span>Envío</span><span>{getTotalPrice() >= ENVIO.gratisDesde ? 'GRATIS' : `$${ENVIO.costo.toFixed(2)}`}</span>
+                    </div>
+                    {getTotalPrice() < ENVIO.gratisDesde && (
+                      <div style={{fontSize:'12px',color:'#085041',background:'#E1F5EE',padding:'8px 10px',borderRadius:'8px',marginBottom:'10px'}}>
+                        🚚 Agrega ${(ENVIO.gratisDesde - getTotalPrice()).toFixed(2)} más y el envío es gratis
+                      </div>
+                    )}
                     <div className="tyc-total-final">
                       <span className="tyc-total-label">Total</span>
-                      <span className="tyc-total-price">${getTotalPrice().toFixed(2)}</span>
+                      <span className="tyc-total-price">${(getTotalPrice() + (getTotalPrice() >= ENVIO.gratisDesde ? 0 : ENVIO.costo)).toFixed(2)}</span>
                     </div>
                     <button className="tyc-checkout-btn" onClick={() => { setShowCart(false); setShowForm(true); }}>
                       Finalizar pedido →

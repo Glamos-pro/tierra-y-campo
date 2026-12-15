@@ -70,7 +70,7 @@ export const PRODUCTOS = [
   {
     id: 5,
     name: 'Chiles Serranos',
-    categoria: 'Chiles',
+    categoria: 'Chiles y Semillas',
     description: 'Frescos y picosos. Dan el toque perfecto a tus platillos.',
     emoji: '🌶️',
     price_kg: 15,
@@ -107,6 +107,57 @@ export const PRODUCTOS = [
 // ─────────────────────────────────────────────────────────────────────
 // ENVÍO
 // ─────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────
+// COLONIAS DONDE ENTREGAMOS
+// ─────────────────────────────────────────────────────────────────────
+// Agrega o quita colonias de esta lista (entre comillas y separadas por coma).
+// Si el cliente no encuentra la suya, elige 'Otra colonia' y tú confirmas por WhatsApp.
+export const COLONIAS_ENTREGA = [
+  'Albania Alta',
+  'Albania Baja',
+  'Canteras',
+  'Las Delicias',
+  'Luis Donaldo Colosio',
+  'Mirador',
+  'Miravalle',
+  'Niño de Atocha',
+  'Paraíso',
+  'Pedregal',
+  'Pomarrosa',
+  'Potinaspak',
+  'Rosario Poniente',
+  'San Jorge',
+  'Shanka',
+  'Villa San Marcos',
+  // 'Agrega otra colonia aquí',
+];
+export const OTRA_COLONIA = 'Otra colonia';
+
+// ─────────────────────────────────────────────────────────────────────
+// CATEGORÍAS DE LA TIENDA (el nombre debe coincidir con 'categoria' del producto)
+// ─────────────────────────────────────────────────────────────────────
+export const CATEGORIAS = [
+  { nombre: 'Frutas',            icono: '🍊' },
+  { nombre: 'Verduras',          icono: '🥦' },
+  { nombre: 'Chiles y Semillas', icono: '🌶️' },
+  { nombre: 'Bebidas',           icono: '🥤' },
+  { nombre: 'Abarrotes',         icono: '🛒' },
+  { nombre: 'Frutos secos',      icono: '🥜' },
+];
+
+// ─────────────────────────────────────────────────────────────────────
+// MÓDULO NEGOCIOS
+// ─────────────────────────────────────────────────────────────────────
+export const MIN_KG_NEGOCIO = 10;   // mínimo de compra por kilo para negocios
+
+// Precio de un bulto/reja: usa price_bulto si lo pones; si no, lo calcula
+// como bulto_kg × price_kg (sin descuento). Si no hay bulto_kg, no hay opción de bulto.
+export function precioBultoProducto(p) {
+  if (p.price_bulto) return p.price_bulto;
+  if (p.bulto_kg && p.price_kg) return Math.round(p.bulto_kg * p.price_kg);
+  return null;
+}
+
 export const ENVIO = {
   costo: 70,          // costo de envío en pedidos menores a gratisDesde
   gratisDesde: 800,   // envío gratis a partir de este monto
