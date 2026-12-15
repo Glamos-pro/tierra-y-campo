@@ -359,7 +359,19 @@ export default function Home() {
         .tyc-ben-desc { font-size: 13px; color: #888; line-height: 1.5; }
 
         /* ── PRODUCTOS ── */
-        .tyc-products { max-width: 1100px; margin: 0 auto; padding: 56px 40px; }
+        .tyc-products { max-width: 1240px; margin: 0 auto; padding: 56px 40px; }
+        .tyc-shop { display: grid; grid-template-columns: 270px 1fr; gap: 36px; align-items: start; }
+        .tyc-side { position: sticky; top: 92px; align-self: start; background: white; border: 1px solid rgba(0,0,0,0.08); border-radius: 20px; padding: 22px 22px 10px; }
+        .tyc-side-title { font-size: 13px; font-weight: 700; letter-spacing: 0.22em; color: #085041; margin-bottom: 8px; }
+        .tyc-side-item { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: transparent; border: none; border-bottom: 1px solid rgba(0,0,0,0.08); padding: 17px 8px; font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 700; color: #333; cursor: pointer; transition: all 0.2s; }
+        .tyc-side-item:last-child { border-bottom: none; }
+        .tyc-side-item .ico { font-size: 26px; width: 34px; text-align: center; flex: none; }
+        .tyc-side-item:hover { color: #1D9E75; padding-left: 14px; }
+        .tyc-side-item.active { color: #085041; background: #E1F5EE; border-radius: 12px; padding-left: 14px; }
+        .tyc-shop-main { min-width: 0; }
+        .tyc-cat-banner { background: linear-gradient(115deg, #1D9E75 0%, #4FB98D 58%, #F7D080 58%, #F7D080 100%); border-radius: 20px; padding: 30px 34px; margin-bottom: 24px; min-height: 140px; display: flex; flex-direction: column; justify-content: center; }
+        .tyc-cat-banner-title { font-size: 46px; font-weight: 800; color: #06291f; line-height: 1.05; font-family: 'DM Sans', sans-serif; }
+        .tyc-cat-banner-sub { margin-top: 8px; font-size: 18px; font-weight: 700; color: #06291f; }
         .tyc-products-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
         .tyc-section-title { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 300; color: #085041; }
         .tyc-filter-row { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
@@ -497,6 +509,15 @@ export default function Home() {
         .wa-float:hover { transform: scale(1.1); }
 
         @media (max-width: 768px) {
+          .tyc-shop { grid-template-columns: 1fr; gap: 16px; }
+          .tyc-side { position: sticky; top: 69px; z-index: 50; display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; border-radius: 0; margin: 0 -20px; border-left: none; border-right: none; -webkit-overflow-scrolling: touch; }
+          .tyc-side-title { display: none; }
+          .tyc-cat-banner { padding: 20px 22px; min-height: 100px; }
+          .tyc-cat-banner-title { font-size: 32px; }
+          .tyc-side-item { width: auto; flex: none; border: 1.5px solid rgba(0,0,0,0.12); border-radius: 100px; padding: 10px 16px; font-size: 16px; white-space: nowrap; }
+          .tyc-side-item .ico { font-size: 20px; width: auto; }
+          .tyc-side-item:hover, .tyc-side-item.active { padding-left: 16px; }
+          .tyc-side-item.active { border-color: #085041; }
           .tyc-nav-top { padding: 0 16px; gap: 8px; }
           .tyc-nav-center { display: none; }
           .tyc-hero { grid-template-columns: 1fr; }
@@ -555,20 +576,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* BARRA CATEGORÍAS DINÁMICA */}
-          <div className="tyc-catbar">
-            <div className="tyc-catbar-track">
-              {[...CATS_SCROLL, ...CATS_SCROLL].map((cat, i) => (
-                <span key={i} className="tyc-catbar-item" onClick={() => {
-                  const catName = cat.replace(/^[^\s]+ /, '');
-                  setCat(catName === 'del día' ? 'Todos' : catName);
-                  document.getElementById('productos').scrollIntoView({ behavior: 'smooth' });
-                }}>
-                  {cat}
-                </span>
-              ))}
-            </div>
-          </div>
         </nav>
 
         {/* HERO */}
@@ -651,12 +658,19 @@ export default function Home() {
               <span>Estás viendo la <strong>compra para negocios</strong> — mínimo {MIN_KG_NEGOCIO} kg por producto, o por bulto / reja</span>
             </div>
           )}
-          <div className="tyc-filter-row">
-            {[{ nombre: 'Todos', icono: '' }, ...CATEGORIAS].map(c => (
-              <button key={c.nombre} className={`tyc-filter-btn ${categoriaActiva === c.nombre ? 'active' : ''}`} onClick={() => setCat(c.nombre)}>
-                {c.icono} {c.nombre}
+          <div className="tyc-shop">
+          <aside className="tyc-side">
+            <div className="tyc-side-title">CATEGORÍAS</div>
+            {[{ nombre: 'Todos', icono: '🛍️' }, ...CATEGORIAS].map(c => (
+              <button key={c.nombre} className={`tyc-side-item ${categoriaActiva === c.nombre ? 'active' : ''}`} onClick={() => setCat(c.nombre)}>
+                <span className="ico">{c.icono}</span><span>{c.nombre}</span>
               </button>
             ))}
+          </aside>
+          <div className="tyc-shop-main">
+          <div className="tyc-cat-banner">
+            <div className="tyc-cat-banner-title">{categoriaActiva === 'Todos' ? 'Todos los productos' : categoriaActiva}</div>
+            <div className="tyc-cat-banner-sub">Tierra y Campo</div>
           </div>
           <div className="tyc-grid">
             {productosFiltrados.map(product => {
@@ -688,6 +702,8 @@ export default function Home() {
                   : <>Pronto tendremos productos en <strong>{categoriaActiva}</strong> 🌱<br /><a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola, busco productos de la categoría ' + categoriaActiva)}`} target="_blank" rel="noopener noreferrer" style={{color:'#085041',fontWeight:600}}>¿Buscas algo en particular? Escríbenos por WhatsApp</a></>}
               </div>
             )}
+          </div>
+          </div>
           </div>
         </section>
 

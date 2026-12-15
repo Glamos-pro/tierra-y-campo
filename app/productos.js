@@ -17,6 +17,7 @@ export const PRODUCTOS = [
   {
     id: 1,
     name: 'Limones Frescos',
+    imagen: '/productos/limones.jpg',
     categoria: 'Frutas',
     description: 'Jugosos y aromáticos, cultivados en tierras chiapanecas.',
     emoji: '🍋',
@@ -30,6 +31,7 @@ export const PRODUCTOS = [
   {
     id: 2,
     name: 'Piñas Dulces',
+    imagen: '/productos/pinas.jpg',
     categoria: 'Frutas',
     description: 'Maduras y dulces del Soconusco. Cada pieza pesa aprox. 1.5 kg.',
     emoji: '🍍',
@@ -44,6 +46,7 @@ export const PRODUCTOS = [
   {
     id: 3,
     name: 'Plátanos Macho',
+    imagen: '/productos/platanos.jpg',
     categoria: 'Frutas',
     description: 'Grandes y maduros. Ideales para freír u hornear.',
     emoji: '🍌',
@@ -57,6 +60,7 @@ export const PRODUCTOS = [
   {
     id: 4,
     name: 'Aguacates Hass',
+    imagen: '/productos/aguacates.jpg',
     categoria: 'Frutas',
     description: 'Cremosos y nutritivos. Perfectos para guacamole.',
     emoji: '🥑',
@@ -70,6 +74,7 @@ export const PRODUCTOS = [
   {
     id: 5,
     name: 'Chiles Serranos',
+    imagen: '/productos/chiles-serranos.jpg',
     categoria: 'Chiles y Semillas',
     description: 'Frescos y picosos. Dan el toque perfecto a tus platillos.',
     emoji: '🌶️',
@@ -83,6 +88,7 @@ export const PRODUCTOS = [
   {
     id: 6,
     name: 'Tomates Rojos',
+    imagen: '/productos/tomates.jpg',
     categoria: 'Verduras',
     description: 'Jugosos y dulces para salsas, ensaladas y guisos.',
     emoji: '🍅',
@@ -137,18 +143,18 @@ export const OTRA_COLONIA = 'Otra colonia';
 // CATEGORÍAS DE LA TIENDA (el nombre debe coincidir con 'categoria' del producto)
 // ─────────────────────────────────────────────────────────────────────
 export const CATEGORIAS = [
-  { nombre: 'Frutas',            icono: '🍊' },
-  { nombre: 'Verduras',          icono: '🥦' },
-  { nombre: 'Chiles y Semillas', icono: '🌶️' },
-  { nombre: 'Bebidas',           icono: '🥤' },
-  { nombre: 'Abarrotes',         icono: '🛒' },
-  { nombre: 'Frutos secos',      icono: '🥜' },
+  { nombre: 'Frutas',            icono: '🍊', imagen: '/categorias/frutas.jpg' },
+  { nombre: 'Verduras',          icono: '🥦', imagen: '/categorias/verduras.jpg' },
+  { nombre: 'Chiles y Semillas', icono: '🌶️', imagen: '/categorias/chiles-y-semillas.jpg' },
+  { nombre: 'Bebidas',           icono: '🥤', imagen: '/categorias/bebidas.jpg' },
+  { nombre: 'Abarrotes',         icono: '🛒', imagen: '/categorias/abarrotes.jpg' },
+  { nombre: 'Frutos secos',      icono: '🥜', imagen: '/categorias/frutos-secos.jpg' },
 ];
 
 // ─────────────────────────────────────────────────────────────────────
 // MÓDULO NEGOCIOS
 // ─────────────────────────────────────────────────────────────────────
-export const MIN_KG_NEGOCIO = 10;   // mínimo de compra por kilo para negocios
+export const MIN_KG_NEGOCIO = 5;    // mínimo de compra por kilo para negocios
 
 // Precio de un bulto/reja: usa price_bulto si lo pones; si no, lo calcula
 // como bulto_kg × price_kg (sin descuento). Si no hay bulto_kg, no hay opción de bulto.
